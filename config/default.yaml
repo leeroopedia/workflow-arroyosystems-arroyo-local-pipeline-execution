@@ -1,0 +1,40 @@
+# Default configuration for Arroyo local pipeline execution.
+#
+# This file configures a single-process pipeline cluster that
+# reads SQL from a file, runs it with embedded controller/worker,
+# and outputs to stdout.
+#
+# Values can be overridden via environment variables:
+#   ARROYO_PARALLELISM, ARROYO_STATE_DIR, ARROYO_CHECKPOINT_INTERVAL
+
+# Pipeline name (optional)
+# name: my-pipeline
+
+# SQL query (inline) — alternatively, pass a .sql file as a CLI argument
+# query: "SELECT * FROM impulse"
+
+# Parallelism: number of parallel subtask instances
+parallelism: 1
+
+# Force start even if state dir contains a different pipeline's state
+force: false
+
+# Default output sink when no explicit sink is defined in the SQL
+default_sink: stdout
+
+# Checkpoint interval in seconds
+checkpoint_interval_secs: 10
+
+# Database configuration
+database:
+  type: sqlite
+  # sqlite_path: ./state/state.sqlite  # auto-configured if state_dir is set
+
+# Storage configuration
+storage:
+  # Local or remote (s3://, gs://) checkpoint URL
+  checkpoint_url: ""
+  # Directory for state persistence (enables resume across restarts)
+  # state_dir: ./state
+  # Backup interval for remote storage backends (seconds)
+  backup_interval_secs: 60
